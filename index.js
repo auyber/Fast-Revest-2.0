@@ -4,16 +4,6 @@ document.addEventListener("DOMContentLoaded", function () {
         duration: 1200 // Define a duração padrão de todas as animações
     });
 
-    // ------------------------- FUNÇÃO PARA ATUALIZAR O CSS E EVITAR CACHE -------------------------
-    function updateCSSVersion() {
-        const link = document.querySelector("link[rel='stylesheet']");
-        if (link) {
-            const url = new URL(link.href);
-            url.searchParams.set("v", Date.now()); // Adiciona o timestamp ao parâmetro 'v'
-            link.href = url.toString(); // Atualiza o link do CSS
-        }
-    }
-
     // ------------------------- ANIMAÇÃO DAS IMAGENS -------------------------
     const images = document.querySelectorAll(".scroll-image");
 
@@ -90,6 +80,4 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Atualiza a versão do CSS para forçar o cache
-    updateCSSVersion();
 });
